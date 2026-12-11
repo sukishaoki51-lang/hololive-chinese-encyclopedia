@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成员图鉴 | Hololive 中文互动图鉴</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#234b78;
+  background:linear-gradient(180deg,#eaf5ff,#f8fcff);
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding:17px 5%;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 3px 16px #8dbde326;
+}
+.logo{font-size:20px;font-weight:900;color:#174b83}
+.logo span{color:#36a8eb}
+nav{display:flex;gap:20px;font-size:14px;font-weight:700}
+nav a:hover{color:#36a8eb}
+.page-hero{
+  text-align:center;padding:55px 20px 38px;
+  background:linear-gradient(135deg,#d9efff,#f7fbff,#d9efff);
+}
+.page-hero h1{font-size:36px;margin-bottom:12px}
+.page-hero p{color:#7895b2;line-height:1.8}
+main{max-width:1180px;margin:auto;padding:35px 22px 60px}
+.filters{
+  padding:24px;background:white;border:1px solid #d3eaff;
+  border-radius:20px;box-shadow:0 6px 20px #4d91c51a;
+}
+.filter-title{font-weight:800;margin-bottom:15px}
+.regions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.region-btn{
+  border:1px solid #c8e4fa;background:#f5faff;color:#4f779b;
+  border-radius:22px;padding:10px 23px;font-weight:700;cursor:pointer;
+}
+.region-btn.active{background:#329fe5;color:white;border-color:#329fe5}
+.group-select{
+  width:100%;max-width:350px;padding:12px 15px;
+  border:1px solid #c8e4fa;border-radius:12px;
+  background:#f8fcff;color:#315b82;font-size:15px;
+}
+.result-info{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:30px 0 18px;color:#7291ad;font-size:14px;
+}
+.member-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;
+}
+.member-card{
+  overflow:hidden;border:1px solid #d1e8fc;border-radius:19px;
+  background:white;box-shadow:0 5px 18px #5597c51a;
+  transition:.2s;
+}
+.member-card:hover{transform:translateY(-5px)}
+.member-art{
+  aspect-ratio:1/1;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:12px;
+  background:linear-gradient(145deg,#e3f4ff,#cceaff);
+}
+.member-symbol{
+  width:85px;height:85px;border-radius:50%;
+  display:grid;place-items:center;background:#ffffffa8;
+  color:#329fe5;font-size:32px;font-weight:900;
+}
+.member-art small{color:#7195b5}
+.member-info{padding:16px;text-align:center}
+.member-info h3{font-size:18px;margin-bottom:5px}
+.member-info .jp{font-size:12px;color:#7895b2}
+.member-info .en{font-size:12px;color:#7895b2;margin-top:3px}
+.member-meta{margin-top:12px;font-size:12px;color:#6689a9;line-height:1.8}
+.status{
+  display:inline-block;margin-top:9px;padding:4px 12px;
+  border-radius:20px;background:#e7f7ee;color:#32875b;
+  font-size:11px;font-weight:700;
+}
+.pagination{
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:8px;margin-top:35px;
+}
+.page-btn{
+  min-width:38px;height:38px;padding:0 12px;
+  border:1px solid #cde5f8;border-radius:10px;
+  background:white;color:#47769e;cursor:pointer;
+}
+.page-btn.active{background:#329fe5;color:white;border-color:#329fe5}
+.empty{text-align:center;padding:60px 15px;color:#7895b2}
+footer{
+  text-align:center;padding:27px 15px;
+  background:#194f83;color:#dcefff;font-size:12px;line-height:2;
+}
+@media(max-width:900px){
+  .member-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  header{flex-wrap:wrap}
+  nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:600px){
+  .member-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  main{padding:24px 13px 45px}
+  .page-hero h1{font-size:29px}
+  .member-info{padding:12px 7px}
+  .member-info h3{font-size:15px}
+  .member-symbol{width:65px;height:65px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">▶ Hololive<br><span>中文互动图鉴</span></a>
+  <nav>
+    <a href="index.html">首页</a>
+    <a href="members.html">成员图鉴</a>
+    <a href="groups.html">团体图鉴</a>
+    <a href="games.html">游戏图鉴</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <h1>成员图鉴</h1>
+  <p>认识 Hololive 的成员，探索她们的角色资料与活动经历。</p>
+</section>
+
+<main>
+  <section class="filters">
+    <div class="filter-title">选择所属地区</div>
+    <div class="regions">
+      <button class="region-btn active" data-region="JP">JP 日本</button>
+      <button class="region-btn" data-region="EN">EN 英语</button>
+      <button class="region-btn" data-region="ID">ID 印度尼西亚</button>
+    </div>
+
+    <div class="filter-title">选择团体</div>
+    <select class="group-select" id="groupSelect">
+      <option value="all">全部团体</option>
+    </select>
+  </section>
+
+  <div class="result-info">
+    <span id="resultCount">成员列表</span>
+    <span>每页 12 位</span>
+  </div>
+
+  <section class="member-grid" id="memberGrid"></section>
+  <div class="pagination" id="pagination"></div>
+</main>
+
+<footer>
+  Hololive 中文互动图鉴<br>
+  本网站为非官方粉丝项目，不代表 COVER Corporation 或 Hololive 官方。<br>
+  角色及相关作品版权归各自权利人所有。
+</footer>
+
+<script>
+// 当前为页面布局测试用示例资料，后续将替换为核实后的正式成员数据库。
+const members = [
+  {
+    cn:"星街彗星",jp:"星街すいせい",en:"Hoshimachi Suisei",
+    region:"JP",group:"0期生",status:"现役",symbol:"S"
+  },
+  {
+    cn:"时乃空",jp:"ときのそら",en:"Tokino Sora",
+    region:"JP",group:"0期生",status:"现役",symbol:"T"
+  },
+  {
+    cn:"萝卜子",jp:"ロボ子さん",en:"Roboco-san",
+    region:"JP",group:"0期生",status:"现役",symbol:"R"
+  },
+  {
+    cn:"尾丸波尔卡",jp:"尾丸ポルカ",en:"Omaru Polka",
+    region:"JP",group:"5期生",status:"现役",symbol:"P"
+  },
+  {
+    cn:"伊丽莎白",jp:"Elizabeth Rose Blood",
+    en:"Elizabeth Rose Blood",
+    region:"EN",group:"Justice",status:"现役",symbol:"E"
+  },
+  {
+    cn:"虎金妃笑虎",jp:"虎金妃笑虎",en:"Koganei Niko",
+    region:"JP",group:"FLOW GLOW",status:"现役",symbol:"N"
+  }
+];
+
+let currentRegion="JP";
+let currentPage=1;
+const pageSize=12;
+
+const grid=document.getElementById("memberGrid");
+const groupSelect=document.getElementById("groupSelect");
+const pagination=document.getElementById("pagination");
+
+function getFilteredMembers(){
+  const selectedGroup=groupSelect.value;
+  return members.filter(member=>
+    member.region===currentRegion &&
+    (selectedGroup==="all"||member.group===selectedGroup)
+  );
+}
+
+function updateGroups(){
+  const groups=[...new Set(
+    members.filter(m=>m.region===currentRegion).map(m=>m.group)
+  )];
+  groupSelect.innerHTML='<option value="all">全部团体</option>';
+  groups.forEach(group=>{
+    const option=document.createElement("option");
+    option.value=group;
+    option.textContent=group;
+    groupSelect.appendChild(option);
+  });
+}
+
+function render(){
+  const filtered=getFilteredMembers();
+  const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+  currentPage=Math.min(currentPage,totalPages);
+  const start=(currentPage-1)*pageSize;
+  const visible=filtered.slice(start,start+pageSize);
+
+  document.getElementById("resultCount").textContent=
+    `共找到 ${filtered.length} 位成员`;
+
+  grid.innerHTML="";
+
+  if(visible.length===0){
+    grid.innerHTML='<div class="empty">暂时没有符合条件的成员资料。</div>';
+  }
+
+  visible.forEach(member=>{
+    const card=document.createElement("article");
+    card.className="member-card";
+    card.innerHTML=`
+      <div class="member-art">
+        <div class="member-symbol">${member.symbol}</div>
+        <small>角色图片待补充</small>
+      </div>
+      <div class="member-info">
+        <h3>${member.cn}</h3>
+        <div class="jp">${member.jp}</div>
+        <div class="en">${member.en}</div>
+        <div class="member-meta">
+          ${member.region} · ${member.group}
+        </div>
+        <span class="status">${member.status}</span>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  pagination.innerHTML="";
+  for(let i=1;i<=totalPages;i++){
+    const button=document.createElement("button");
+    button.className="page-btn"+(i===currentPage?" active":"");
+    button.textContent=i;
+    button.addEventListener("click",()=>{
+      currentPage=i;
+      render();
+    });
+    pagination.appendChild(button);
+  }
+}
+
+document.querySelectorAll(".region-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+    currentRegion=button.dataset.region;
+    currentPage=1;
+    document.querySelectorAll(".region-btn").forEach(b=>
+      b.classList.toggle("active",b===button)
+    );
+    updateGroups();
+    render();
+  });
+});
+
+groupSelect.addEventListener("change",()=>{
+  currentPage=1;
+  render();
+});
+
+updateGroups();
+render();
+</script>
+
+</body>
+</html>
