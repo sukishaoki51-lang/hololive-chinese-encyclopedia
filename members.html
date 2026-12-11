@@ -233,7 +233,889 @@ const members=raw.trim().split("\n").map(line=>{
   const [en,zh,region,generation,status,slug]=line.split("|");
   return {en,zh,region,generation,status,slug};
 });
+const profiles = {
+  "tokino-sora": {
+    description: "hololive 的第一位虚拟偶像。",
+    birthday: "5月15日",
+    debut: "2017年9月7日",
+    height: "160cm",
+    unit: "0期生",
+    illustrator: "Ordan",
+    fanName: "Sora-tomo",
+    official: "https://hololive.hololivepro.com/en/talents/tokino-sora/"
+  },
 
+  "sakura-miko": {
+    description: "电脑樱神社的巫女，以成为顶尖偶像为目标。",
+    birthday: "3月5日",
+    debut: "2018年8月1日",
+    height: "152cm",
+    unit: "0期生",
+    illustrator: "田中雄一",
+    fanName: "35P",
+    official: "https://hololive.hololivepro.com/talents/sakuramiko/"
+  },
+
+  "ookami-mio": {
+    description: "偶然出现在雷达上的黑发狼少女，喜欢游戏。",
+    birthday: "8月20日",
+    debut: "2018年12月7日",
+    height: "160cm",
+    unit: "Gamers",
+    illustrator: "泉彩",
+    fanName: "Mio-fam",
+    official: "https://hololive.hololivepro.com/en/talents/ookami-mio/"
+  },
+
+  "isaki-riona": {
+    description: "FLOW GLOW 的队长，性格认真好胜，喜欢少年漫画。",
+    birthday: "5月29日",
+    debut: "2024年11月9日",
+    height: "160cm",
+    unit: "FLOW GLOW",
+    illustrator: "しらび",
+    fanName: "Isaki Union",
+    official: "https://hololive.hololivepro.com/en/talents/isaki-riona/"
+  },
+
+  "koganei-niko": {
+    description: "FLOW GLOW 的搞笑担当，希望通过自己的努力让大家露出笑容。",
+    birthday: "7月25日",
+    debut: "2024年11月9日",
+    height: "172cm",
+    unit: "FLOW GLOW",
+    illustrator: "鉄一",
+    fanName: "ニコ担",
+    official: "https://hololive.hololivepro.com/en/talents/koganei-niko/"
+  },
+
+  "mizumiya-su": {
+    description: "FLOW GLOW 的宣传负责人，希望获得大家的喜爱与称赞。",
+    birthday: "6月16日",
+    debut: "2024年11月9日",
+    height: "145cm",
+    unit: "FLOW GLOW",
+    illustrator: "ぶくろて",
+    fanName: "すうりす",
+    official: "https://hololive.hololivepro.com/en/talents/mizumiya-su/"
+  },
+
+  "todoroki-hajime": {
+    description: "以成为宇宙第一番长为目标，喜欢运动。",
+    birthday: "6月7日",
+    debut: "2023年9月10日",
+    height: "155cm",
+    unit: "ReGLOSS",
+    illustrator: "アジチカ",
+    fanName: "まっす組",
+    official: "https://hololive.hololivepro.com/en/talents/todoroki-hajime/"
+    },
+
+     "azki": {
+    birthday: "7月1日",
+    height: "158cm",
+    debut: "2018年11月15日（待进一步核对）",
+    setting: "来自虚拟世界的歌姬，以音乐为核心，希望跨越时间与空间创造新的世界。",
+    personality: "温柔、认真，重视音乐与听众之间的情感联系。",
+    hobbies: "作曲、料理。",
+    streams: "主要进行歌唱直播，偶尔进行游戏直播。",
+    works: "原创歌曲《without U》《Creating world》等；官方推荐曲目包括《petrichor》《canopus》《equal》。",
+    fanName: "开拓者（開拓者）",
+    catchphrase: "こんあずきー！",
+    officialUrl: "https://hololive.hololivepro.com/talents/azki/"
+  },
+
+    "aki-rosenthal": {
+    birthday: "2月17日",
+    height: "162cm",
+    debut: "2018年6月1日",
+    setting: "来自异世界的半精灵，标志性的双马尾拥有神奇力量，可以漂浮起来。",
+    personality: "好奇心旺盛，温柔亲切，喜欢尝试各种新鲜事物。",
+    hobbies: "料理、芳香疗法、音游、肚皮舞。",
+    streams: "晚间聊天、怀旧歌曲演唱、游戏实况、恐怖游戏和ASMR。",
+    works: "原创歌曲《Shallys》；也参与多种音乐与舞台活动。",
+    fanName: "ロゼ隊（玫瑰队）",
+    catchphrase: "アローナ！／乾杯！Cheers！",
+    officialUrl: "https://hololive.hololivepro.com/talents/aki-rosenthal/"
+  },
+
+    "akai-haato": {
+    birthday: "8月10日",
+    height: "154cm",
+    debut: "2018年6月2日",
+    setting: "以成为日本顶级偶像为目标，喜欢旅行，希望通过旅行深入了解日本。",
+    personality: "行动力强，喜欢挑战新事物；曾在澳大利亚留学，因此英语能力较好。",
+    hobbies: "咖啡馆巡游、阅读、旅行、泡温泉。",
+    streams: "聊天、料理、旅行相关内容及多种娱乐企划。",
+    works: "以个人直播企划和独特的网络内容风格受到关注；代表性单曲待核实。",
+    fanName: "はあとん",
+    catchphrase: "はあちゃまっちゃま～！",
+    officialUrl: "https://hololive.hololivepro.com/talents/akai-haato/"
+  },
+
+    "shirakami-fubuki": {
+    birthday: "10月5日",
+    height: "155cm",
+    debut: "2018年6月1日",
+    setting: "拥有白色头发和兽耳的狐系角色，是热爱交流与二次元文化的宅系狐。",
+    personality: "开朗、亲切，喜欢与观众交流，也积极追求成为顶级宅系偶像。",
+    hobbies: "动画、漫画、游戏，以及与观众分享喜欢的作品。",
+    streams: "游戏直播、聊天、联动企划、歌唱和电影同看会。",
+    works: "参与多项hololive团体活动及歌曲企划；常见合作组合包括FAMS、OKFAMS。",
+    fanName: "すこん部",
+    catchphrase: "こんこんきーつね！／おつこーん！",
+    officialUrl: "https://hololive.hololivepro.com/talents/shirakami-fubuki/"
+  },
+
+    "natsuiro-matsuri": {
+    birthday: "7月22日",
+    height: "152cm",
+    debut: "2018年6月1日",
+    setting: "学校啦啦队的新成员，喜欢祭典、活动以及各种热闹有趣的事情。",
+    personality: "开朗、活泼、热情，很容易和别人熟络起来，朋友很多。",
+    hobbies: "FPS游戏、唱歌、VTuber文化。",
+    streams: "歌唱直播、游戏直播，以及和观众一起参与的娱乐活动。",
+    works: "参与hololive团体歌曲与演出；具体个人代表曲可继续补充核实。",
+    fanName: "まつりす",
+    catchphrase: "わっしょ～い！",
+    officialUrl: "https://hololive.hololivepro.com/talents/natsuiro-matsuri/"
+  },
+
+    "nakiri-ayame": {
+    birthday: "12月13日",
+    height: "152cm",
+    debut: "2018年9月3日",
+    setting: "来自冥界学园的和服鬼族少女，同时担任学生会长。",
+    personality: "活泼、喜欢恶作剧，平时可爱亲切，也喜欢与观众轻松互动。",
+    hobbies: "收集神社御朱印、看动画、玩游戏、参拜神社。",
+    streams: "聊天、唱歌、游戏和夜间闲聊。",
+    works: "参与百花缭乱あやふぶみ等团体音乐与演出活动。",
+    fanName: "百鬼組",
+    catchphrase: "余！／ぽよ余",
+    officialUrl: "https://hololive.hololivepro.com/talents/nakiri-ayame/"
+  },
+
+    "yuzuki-choco": {
+    birthday: "2月14日",
+    height: "165cm",
+    debut: "2018年9月4日",
+    setting: "魔界学校的保健医，在学校里很受学生欢迎。",
+    personality: "成熟、温柔，喜欢甜食，也有容易被零食吸引的一面。",
+    hobbies: "喜欢甜食；其他个人兴趣待补充核实。",
+    streams: "聊天、歌唱、游戏及其他娱乐直播。",
+    works: "翻唱歌曲《妄想税》等；也参与hololive团体活动。",
+    fanName: "ちょこめいと",
+    catchphrase: "Good evening！／ちょっこーん！",
+    officialUrl: "https://hololive.hololivepro.com/talents/yuzuki-choco/"
+  },
+
+    "oozora-subaru": {
+    birthday: "7月2日",
+    height: "154cm",
+    debut: "2018年9月16日",
+    setting: "综合格斗部与电竞部的经理，正在努力提升自己的游戏能力。",
+    personality: "开朗、活泼、充满干劲，性格直爽，善于与不同的人交流。",
+    hobbies: "看电影、散步。",
+    streams: "聊天、游戏、联动企划和综艺类直播。",
+    works: "参与FAMS等团体联动及hololive音乐活动。",
+    fanName: "スバ友",
+    catchphrase: "ちわーす！",
+    officialUrl: "https://hololive.hololivepro.com/talents/oozora-subaru/"
+  },
+
+    "nekomata-okayu": {
+    description: "由经营饭团店的老奶奶饲养的猫，平时会使用奶奶房间里的电脑进行直播。喜欢游戏，也喜欢唱歌。",
+    birthday: "2月22日",
+    debut: "2019年4月6日",
+    height: "152cm",
+    unit: "GAMERS",
+    illustrator: "神岡ちろる",
+    fanName: "おにぎりゃー",
+    official: "https://hololive.hololivepro.com/talents/nekomata-okayu/"
+  },
+
+  "inugami-korone": {
+    description: "在城市面包店工作的狗狗，平时一边看店，一边利用空闲时间玩游戏。以独特的游戏直播风格受到欢迎。",
+    birthday: "10月1日",
+    debut: "2019年4月13日",
+    height: "156cm",
+    unit: "GAMERS",
+    illustrator: "フカヒレ",
+    fanName: "ころねすきー",
+    official: "https://hololive.hololivepro.com/talents/inugami-korone/"
+  },
+
+  "usada-pekora": {
+    description: "喜欢胡萝卜、戴着兔耳的兔族少女。性格活泼，拥有非常鲜明的说话方式，经常在直播中制造有趣的节目效果。",
+    birthday: "1月12日",
+    debut: "2019年7月17日",
+    height: "153cm",
+    unit: "3期生",
+    illustrator: "憂姫はぐれ",
+    fanName: "野うさぎ同盟",
+    official: "https://hololive.hololivepro.com/talents/usada-pekora/"
+  },
+
+  "shiranui-flare": {
+    description: "人类与精灵的混血半精灵。性格重感情、温柔，也很容易因为感动而流泪。非常喜欢唱歌和游戏。",
+    birthday: "4月2日",
+    debut: "2019年8月7日",
+    height: "158cm",
+    unit: "3期生",
+    illustrator: "lack",
+    fanName: "エルフレンド",
+    official: "https://hololive.hololivepro.com/talents/shiranui-flare/"
+  },
+
+  "shirogane-noel": {
+    description: "憧憬强者的白银圣骑士团团长。外表温柔悠闲，但遇到困难时总是相信力量能够解决问题。",
+    birthday: "11月24日",
+    debut: "2019年8月8日",
+    height: "158cm",
+    unit: "3期生",
+    illustrator: "わたお",
+    fanName: "白銀聖騎士団",
+    official: "https://hololive.hololivepro.com/talents/shirogane-noel/"
+  },
+
+  "houshou-marine": {
+    description: "憧憬海盗生活的少女，自称宝钟海贼团船长。喜欢宝石、财宝和冒险，梦想拥有自己的海盗船。",
+    birthday: "7月30日",
+    debut: "2019年8月11日",
+    height: "150cm",
+    unit: "3期生",
+    illustrator: "あかさあい",
+    fanName: "宝鐘の一味",
+    official: "https://hololive.hololivepro.com/talents/houshou-marine/"
+  },
+
+  "tsunomaki-watame": {
+    description: "喜欢唱歌的羊系少女，以温柔治愈的直播风格闻名。持续进行歌唱直播，希望有一天能够登上日本武道馆。",
+    birthday: "6月6日",
+    debut: "2019年12月29日",
+    height: "151cm",
+    unit: "4期生",
+    illustrator: "ふーみ",
+    fanName: "わためいと",
+    official: "https://hololive.hololivepro.com/talents/tsunomaki-watame/"
+  },
+
+  "tokoyami-towa": {
+    description: "为了成为独当一面的恶魔而来到人间界学习的小恶魔。不过因为接触游戏而逐渐沉迷，并通过直播与人类交流。",
+    birthday: "8月8日",
+    debut: "2020年1月3日",
+    height: "150cm",
+    unit: "4期生",
+    illustrator: "rurudo",
+    fanName: "常闇眷属",
+    official: "https://hololive.hololivepro.com/talents/tokoyami-towa/"
+  },
+
+  "himemori-luna": {
+    description: "来自糖果王国的公主，喜欢撒娇，也很亲近别人。拥有可爱的说话方式，擅长演奏电子琴。",
+    birthday: "10月10日",
+    debut: "2020年1月4日",
+    height: "140cm",
+    unit: "4期生",
+    illustrator: "かんざきひろ",
+    fanName: "ルーナイト",
+    official: "https://hololive.hololivepro.com/talents/himemori-luna/"
+  },
+
+  "yukihana-lamy": {
+    description: "来自遥远雪国的雪之一族千金。受到hololive直播的感染，与伙伴大福一起离开家乡，开始新的冒险。认真但有时也有些天然。",
+    birthday: "11月15日",
+    debut: "2020年8月12日",
+    height: "158cm",
+    unit: "5期生",
+    illustrator: "リン☆ユウ",
+    fanName: "雪民",
+    official: "https://hololive.hololivepro.com/talents/yukihana-lamy/"
+  },
+
+    "momosuzu-nene": {
+    description: "憧憬偶像而从异世界来到地球的少女。非常喜欢唱歌、跳舞和绘画，梦想成为受到全宇宙认可的偶像。",
+    birthday: "3月2日",
+    debut: "2020年8月13日",
+    height: "159cm",
+    unit: "5期生",
+    illustrator: "西沢5㍉",
+    fanName: "ねっ子",
+    official: "https://hololive.hololivepro.com/talents/momosuzu-nene/"
+  },
+
+  "shishiro-botan": {
+    description: "白色狮子少女，外表看起来十分帅气，实际上有些懒散。喜欢游戏，做事讲究效率，但决定了的事情就会认真完成。",
+    birthday: "9月8日",
+    debut: "2020年8月14日",
+    height: "166cm",
+    unit: "5期生",
+    illustrator: "トマリ",
+    fanName: "SSRB",
+    official: "https://hololive.hololivepro.com/talents/shishiro-botan/"
+  },
+
+  "laplus-darknesss": {
+    description: "秘密结社holoX的创立者与总帅。原本拥有强大的力量和智慧，但大部分力量目前处于封印状态，身边经常跟着一只乌鸦。",
+    birthday: "5月25日",
+    debut: "2021年11月26日",
+    height: "139cm",
+    unit: "秘密结社holoX",
+    illustrator: "三嶋くろね",
+    fanName: "ぷらすめいと",
+    official: "https://hololive.hololivepro.com/talents/la-darknesss/"
+  },
+
+  "takane-lui": {
+    description: "秘密结社holoX的女干部，负责组织内部的交涉工作，也是实际上的组织司令塔。外表冷静成熟，十分关心伙伴，但偶尔也会出现迷糊的一面。",
+    birthday: "6月11日",
+    debut: "2021年11月27日",
+    height: "161cm",
+    unit: "秘密结社holoX",
+    illustrator: "かかげ",
+    fanName: "ルイ友",
+    official: "https://hololive.hololivepro.com/talents/takane-lui/"
+  },
+
+  "hakui-koyori": {
+    description: "秘密结社holoX的研究员，自称holoX的大脑。研究热情旺盛，充满好奇心，喜欢观察人类，有时也会为了观察别人的反应而恶作剧。",
+    birthday: "3月15日",
+    debut: "2021年11月28日",
+    height: "153cm",
+    unit: "秘密结社holoX",
+    illustrator: "ももこ",
+    fanName: "こよりの助手くん",
+    official: "https://hololive.hololivepro.com/talents/hakui-koyori/"
+  },
+
+  "kazama-iroha": {
+    description: "秘密结社holoX的护卫武士。曾经生活在深山中的乡下，憧憬外面的世界，于是带着伙伴踏上修行之旅，后来成为holoX的护卫。",
+    birthday: "6月18日",
+    debut: "2021年11月30日",
+    height: "156cm",
+    unit: "秘密结社holoX",
+    illustrator: "うみぼうず",
+    fanName: "かざま隊",
+    official: "https://hololive.hololivepro.com/talents/kazama-iroha/"
+  },
+
+  "sakamata-chloe": {
+    description: "秘密结社holoX的清扫员兼实习生，负责处理组织委托的各种任务。喜欢音乐，平时经常听歌。虽然本人否认，但经常被认为有些傲娇。",
+    birthday: "5月18日",
+    debut: "2021年11月29日",
+    height: "148cm",
+    unit: "秘密结社holoX",
+    illustrator: "パセリ",
+    fanName: "飼育員",
+    official: "https://hololive.hololivepro.com/talents/sakamata-chloe/"
+  },
+
+  "otonose-kanade": {
+    description: "ReGLOSS的音乐家见习生。无论何时，音乐都陪伴在她身边。情绪容易表现在脸上，对喜欢的事情会非常努力，但面对不擅长的事情时也会露出孩子气的一面。",
+    birthday: "4月20日",
+    debut: "2023年9月9日",
+    height: "153cm",
+    unit: "ReGLOSS",
+    illustrator: "gomzi",
+    fanName: "音の勢",
+    official: "https://hololive.hololivepro.com/talents/otonose-kanade/"
+  },
+
+  "ichijou-ririka": {
+    description: "ReGLOSS的新锐女社长，凭借好奇心创立了自己的公司。擅长与人交流，也能够独立处理海外企业之间的交涉，但私生活中有些粗心，不太擅长家务。",
+    birthday: "5月12日",
+    debut: "2023年9月9日",
+    height: "162cm",
+    unit: "ReGLOSS",
+    illustrator: "なかむら",
+    fanName: "秘書見習い",
+    official: "https://hololive.hololivepro.com/talents/ichijou-ririka/"
+  },
+
+  "juufuutei-raden": {
+    description: "ReGLOSS的博物馆公主担当，是一位热爱传统文化与艺术的落语见习生。喜欢参观美术馆，对新旧东西方文化和艺术都有浓厚兴趣，也在尝试创作自己的落语作品。",
+    birthday: "2月4日",
+    debut: "2023年9月10日",
+    height: "159cm",
+    unit: "ReGLOSS",
+    illustrator: "カオミン",
+    fanName: "でん同士",
+    official: "https://hololive.hololivepro.com/talents/juufuutei-raden/"
+  },
+
+    "omaru-polka": {
+    description: "为了成为VTuber界的座长而来到hololive的马戏团团员。喜欢通过杂技和表演给观众带来欢乐，拥有只要决定去做就一定要努力完成的精神。偶尔也会暴露出迷糊的一面。",
+    birthday: "1月30日",
+    debut: "2020年8月16日",
+    height: "153cm",
+    unit: "5期生",
+    illustrator: "ポルカおるかーおるよー",
+    fanName: "座員",
+    official: "https://hololive.hololivepro.com/talents/omaru-polka/"
+  },
+
+    "rindo-chihaya": {
+    description: "FLOW GLOW的DJ兼司机担当，自称拥有300马力。喜欢驾驶，也喜欢聊天和唱歌，正在努力成长为优秀的DJ。",
+    birthday: "7月8日",
+    debut: "2024年11月9日",
+    height: "168cm",
+    unit: "FLOW GLOW",
+    illustrator: "トリダモノ",
+    fanName: "ちはニック",
+    official: "https://hololive.hololivepro.com/talents/rindo-chihaya/"
+  },
+
+  "kikirara-vivi": {
+    description: "FLOW GLOW的化妆师，追求真正的美丽，喜欢寻找让自己更加闪耀的物品。表情丰富，说话直率，是个喜欢待在室内的人。",
+    birthday: "8月27日",
+    debut: "2024年11月9日",
+    height: "161cm",
+    unit: "FLOW GLOW",
+    illustrator: "nonco",
+    fanName: "Vivid",
+    official: "https://hololive.hololivepro.com/talents/kikirara-vivi/"
+  },
+
+  "ayunda-risu": {
+    description: "来自魔法森林的松鼠少女，因为迷路来到人类世界。受到一位大姐姐的照顾后，决定成为VTuber。性格活泼，喜欢恶作剧。",
+    birthday: "1月15日",
+    debut: "2020年4月10日",
+    height: "153cm",
+    unit: "AREA15",
+    illustrator: "やとみ",
+    fanName: "Risuners",
+    official: "https://hololive.hololivepro.com/talents/ayunda-risu/"
+  },
+
+  "moona-hoshinova": {
+    description: "来自AREA15的大学生，同时也是模特和偶像。对虚拟世界产生兴趣后决定成为VTuber。平时比较沉稳，也有害怕恐怖事物的一面。",
+    birthday: "2月15日",
+    debut: "2020年4月11日",
+    height: "165cm",
+    unit: "AREA15",
+    illustrator: "により",
+    fanName: "Moonafic",
+    official: "https://hololive.hololivepro.com/talents/moona-hoshinova/"
+  },
+
+  "airani-iofifteen": {
+    description: "来自外太空的艺术系公主，因为喜欢地球文化而来到地球，并学习视觉传达设计。喜欢绘画，也擅长多种语言交流。",
+    birthday: "7月15日",
+    debut: "2020年4月12日",
+    height: "150cm",
+    unit: "AREA15",
+    illustrator: "夜ノみつき",
+    fanName: "IOFORIA",
+    official: "https://hololive.hololivepro.com/talents/airani-iofifteen/"
+  },
+
+  "kureiji-ollie": {
+    description: "从坟墓中复活的僵尸少女。为了夺回自己曾经的家，决定成为VTuber。性格热情开朗，拥有非常有活力的直播风格。",
+    birthday: "10月13日",
+    debut: "2020年12月4日",
+    height: "162cm",
+    unit: "holoro",
+    illustrator: "LAM",
+    fanName: "ZOMRADE",
+    official: "https://hololive.hololivepro.com/talents/kureiji-ollie/"
+  },
+
+  "anya-melfissa": {
+    description: "原本是一件名为Keris的古代武器，后来通过神秘仪式获得人类身体。平时喜欢睡觉和玩游戏，性格比较冷静，也有活泼的一面。",
+    birthday: "3月12日",
+    debut: "2020年12月5日",
+    height: "147cm",
+    unit: "holoro",
+    illustrator: "上倉エク",
+    fanName: "待核实",
+    official: "https://hololive.hololivepro.com/talents/anya-melfissa/"
+  },
+
+  "pavolia-reine": {
+    description: "来自魔法学院的孔雀贵族少女，因为意外来到人类世界。喜欢甜食，不太能接受过于辛辣的食物。外表优雅，但熟悉之后会发现她有些天然的一面。",
+    birthday: "9月9日",
+    debut: "2020年12月6日",
+    height: "172cm",
+    unit: "holoro",
+    illustrator: "飯田ぽち。",
+    fanName: "MERAKyats",
+    official: "https://hololive.hololivepro.com/talents/pavolia-reine/"
+  },
+
+  "vestia-zeta": {
+    description: "秘密档案组织Secret Archive Unit的第七位成员，代号V.7。负责收集虚拟世界的数据。虽然是优秀的新人特工，但遇到计划之外的情况时容易变得笨拙。",
+    birthday: "11月7日",
+    debut: "2022年3月25日",
+    height: "155cm",
+    unit: "holoh3ro",
+    illustrator: "あるてら",
+    fanName: "Zecretary",
+    official: "https://hololive.hololivepro.com/talents/vestia-zeta/"
+  },
+
+  "kaela-kovalskia": {
+    description: "hololive Indonesia的铁匠少女，继承了师傅的铁匠铺，却觉得日常生活缺少刺激，于是踏上寻找稀有锻造材料的旅程。喜欢挑战自己，对食物也有独特的喜好。",
+    birthday: "8月30日",
+    debut: "2022年3月26日",
+    height: "170cm",
+    unit: "holoh3ro",
+    illustrator: "ヤスダスズヒト",
+    fanName: "Pemaloe",
+    official: "https://hololive.hololivepro.com/talents/kaela-kovalskia/"
+  },
+
+    "kobo-kanaeru": {
+    description: "住在灯塔最上层房间的少女，实际上继承了当地最强雨之巫女的血统。拥有操纵降雨的潜力，为了重新获得雨之巫女的称号，开始通过VTuber活动证明自己的能力。",
+    birthday: "12月12日",
+    debut: "2022年3月27日",
+    height: "150cm",
+    unit: "holoh3ro",
+    illustrator: "ぽんかん⑧",
+    fanName: "Kobokerz",
+    official: "https://hololive.hololivepro.com/talents/kobo-kanaeru/"
+  },
+
+  "mori-calliope": {
+    description: "死神的第一弟子。由于现代医疗技术的发展，死神的工作变得越来越少，于是她决定通过VTuber活动收集灵魂。外表和说话方式看起来有些酷，但实际上很温柔，也很照顾别人。",
+    birthday: "4月4日",
+    debut: "2020年9月12日",
+    height: "167cm",
+    unit: "Myth",
+    illustrator: "雪醒（Yukisame）",
+    fanName: "Dead Beats",
+    official: "https://hololive.hololivepro.com/talents/mori-calliope/"
+  },
+
+  "takanashi-kiara": {
+    description: "梦想成为大型快餐连锁店老板的不死鸟少女。她非常努力地工作，即使经历失败也能够像凤凰一样重新振作。喜欢与伙伴交流，也热衷于歌唱和舞台表演。",
+    birthday: "7月6日",
+    debut: "2020年9月12日",
+    height: "165cm",
+    unit: "Myth",
+    illustrator: "huke",
+    fanName: "KFP",
+    official: "https://hololive.hololivepro.com/talents/takanashi-kiara/"
+  },
+
+  "ninomae-inanis": {
+    description: "古神的祭司。某天捡到一本不可思议的书后，获得了操纵触手的力量。虽然拥有神秘的背景，但平时性格温柔沉稳，喜欢绘画和艺术创作。",
+    birthday: "5月20日",
+    debut: "2020年9月13日",
+    height: "157cm",
+    unit: "Myth",
+    illustrator: "黑星红白（Kuroboshi Kouhaku）",
+    fanName: "Tentacult",
+    official: "https://hololive.hololivepro.com/talents/ninomae-inanis/"
+  },
+
+  "watson-amelia": {
+    description: "听闻hololive存在许多不可思议的传闻后，决定亲自展开调查的侦探少女。后来对VTuber活动产生兴趣，成为了偶像。喜欢FPS和益智游戏。现已结束常规配信活动。",
+    birthday: "1月6日",
+    debut: "2020年9月13日",
+    height: "150cm",
+    unit: "Myth",
+    illustrator: "Nabi",
+    fanName: "teamates",
+    official: "https://hololive.hololivepro.com/talents/watson-amelia/"
+  },
+
+  "irys": {
+    description: "曾经是天堂中希望的化身，拥有天使与恶魔混血的特殊身份。为了将希望传递给更多人，她通过音乐和歌声展开新的旅程。性格温柔，同时也有令人意想不到的幽默一面。",
+    birthday: "3月7日",
+    debut: "2021年7月11日",
+    height: "162cm",
+    unit: "Promise",
+    illustrator: "redjuice",
+    fanName: "IRyStocrats",
+    official: "https://hololive.hololivepro.com/talents/irys/"
+  },
+
+  "ouro-kronii": {
+    description: "时间的看守者，负责管理时间的流动。外表冷静优雅，自信地认为自己近乎完美，但偶尔也会因为生活中的混乱状况而露出有趣的一面。喜欢游戏、唱歌和观看动画。",
+    birthday: "3月14日",
+    debut: "2021年8月23日",
+    height: "168cm",
+    unit: "Promise",
+    illustrator: "ワダアルコ（WADARCO）",
+    fanName: "Kronies",
+    official: "https://hololive.hololivepro.com/talents/ouro-kronii/"
+  },
+
+  "hakos-baelz": {
+    description: "代表混沌与无序的老鼠少女，也是世界级的老鼠偶像。她是一位喜欢寻找新舞台的表演者，拥有非常活跃的个性，经常为直播带来意想不到的欢乐。",
+    birthday: "2月29日",
+    debut: "2021年8月23日",
+    height: "149cm",
+    unit: "Promise",
+    illustrator: "Mika Pikazo",
+    fanName: "Brats",
+    official: "https://hololive.hololivepro.com/talents/hakos-baelz/"
+  },
+
+  "shiori-novella": {
+    description: "被称为故事收藏家的少女。她对知识充满渴望，喜欢将珍贵的回忆和故事制作成书签保存。因为收集了不应该接触的禁忌知识而曾被关押，后来为了寻找更多故事而策划逃离。",
+    birthday: "5月2日",
+    debut: "2023年7月30日",
+    height: "163cm",
+    unit: "Advent",
+    illustrator: "かやはら（KAYAHARA）",
+    fanName: "待核实",
+    official: "https://hololive.hololivepro.com/talents/shiori-novella/"
+  },
+
+  "koseki-bijou": {
+    description: "由人类各种情感凝结而成的古代宝石，被称为情感结晶体。美丽与复杂的情感经过漫长岁月形成了她独特的光辉。与人们接触、感受到积极情感时，她的光芒会变得更加耀眼。",
+    birthday: "4月14日",
+    debut: "2023年7月30日",
+    height: "140cm",
+    unit: "Advent",
+    illustrator: "北田藻（Kitada mo）",
+    fanName: "待核实",
+    official: "https://hololive.hololivepro.com/talents/koseki-bijou/"
+  },
+
+    "nerissa-ravencroft": {
+    description: "被称为声音恶魔的少女，拥有能够影响世界的强大歌声。她非常热爱音乐，尤其喜欢偶像歌曲和演唱会应援文化，希望将自己的歌声传递给更多人。",
+    birthday: "11月21日",
+    debut: "2023年7月31日",
+    height: "175cm",
+    unit: "Advent",
+    illustrator: "eb十",
+    fanName: "Jailbirds",
+    official: "https://hololive.hololivepro.com/talents/nerissa-ravencroft/"
+  },
+
+  "fuwawa-abyssgard": {
+    description: "魔界看门犬双胞胎中的姐姐，是比较蓬松柔软的那一位。曾被关押在The Cell，平时负责照顾妹妹Mococo和宠物Pero。喜欢聊天和玩游戏。",
+    birthday: "2月1日",
+    debut: "2023年7月31日",
+    height: "155cm",
+    unit: "Advent",
+    illustrator: "ICOMOCHI",
+    fanName: "Ruffians",
+    official: "https://hololive.hololivepro.com/talents/fuwawa-abyssgard/"
+  },
+
+  "mococo-abyssgard": {
+    description: "魔界看门犬双胞胎中的妹妹，是比较毛茸茸、活泼的一位。喜欢动画和游戏，经常拉着姐姐Fuwawa一起玩耍，也喜欢与观众互动。",
+    birthday: "2月2日",
+    debut: "2023年7月31日",
+    height: "155cm",
+    unit: "Advent",
+    illustrator: "ICOMOCHI",
+    fanName: "Ruffians",
+    official: "https://hololive.hololivepro.com/talents/mococo-abyssgard/"
+  },
+
+  "elizabeth-rose-bloodflame": {
+    description: "被称为绯红女王的少女，是Justice的领导者。擅长战斗，也希望通过歌声鼓舞大家。对自己要求严格，但对身边的人非常温柔。",
+    birthday: "4月25日",
+    debut: "2024年6月22日",
+    height: "171cm",
+    unit: "Justice",
+    illustrator: "MEPHISTO",
+    fanName: "Rosarians",
+    official: "https://hololive.hololivepro.com/talents/elizabeth-rose-bloodflame/"
+  },
+
+  "gigi-murin": {
+    description: "来自自由之地的追踪者，是一位自由奔放、喜欢恶作剧的少女。做事经常凭直觉行动，比起认真思考，更喜欢寻找有趣的事情。",
+    birthday: "10月18日",
+    debut: "2024年6月22日",
+    height: "153cm",
+    unit: "Justice",
+    illustrator: "Makihitsuji",
+    fanName: "待核实",
+    official: "https://hololive.hololivepro.com/talents/gigi-murin/"
+  },
+
+  "cecilia-immergreen": {
+    description: "拥有古老历史的自动人偶，喜欢花朵、红茶和音乐。原本被创造出来是为了永远服侍他人，但现在更喜欢探索自己的兴趣，享受生活中的新鲜事物。",
+    birthday: "11月11日",
+    debut: "2024年6月23日",
+    height: "162cm",
+    unit: "Justice",
+    illustrator: "DSmile",
+    fanName: "待核实",
+    official: "https://hololive.hololivepro.com/talents/cecilia-immergreen/"
+  },
+
+  "raora-panthera": {
+    description: "被称为拥有神之眼的艺术家，擅长观察、调查和描绘事物。拥有敏锐的观察力和出色的绘画能力，最近尤其喜欢寻找新的披萨店和体验东方流行文化。",
+    birthday: "5月11日",
+    debut: "2024年6月23日",
+    height: "155cm",
+    unit: "Justice",
+    illustrator: "Nekojira",
+    fanName: "待核实",
+    official: "https://hololive.hololivepro.com/talents/raora-panthera/"
+  },
+
+  "minato-aqua": {
+    description: "身穿女仆装的虚拟女仆，虽然努力认真，却经常表现出笨拙可爱的一面。非常喜欢游戏，尤其擅长在线游戏、FPS和动作游戏，也梦想成为银河第一的偶像。",
+    birthday: "12月1日",
+    debut: "2018年8月8日",
+    height: "148cm",
+    unit: "2期生",
+    illustrator: "がおう",
+    fanName: "あくあクルー",
+    official: "https://hololive.hololivepro.com/talents/minato-aqua/"
+  },
+
+  "murasaki-shion": {
+    description: "经常出现在魔界学校附近的少女，自称是名门出身的天才黑魔术师。性格活泼，有些孩子气，喜欢唱歌、游戏、动画和睡觉。",
+    birthday: "12月8日",
+    debut: "2018年8月17日",
+    height: "145cm",
+    unit: "2期生",
+    illustrator: "Tam-U",
+    fanName: "塩っ子",
+    official: "https://hololive.hololivepro.com/talents/murasaki-shion/"
+  },
+
+  "amane-kanata": {
+    description: "来自天界学园的天使。面对熟悉的朋友时十分开朗，但在人多的场合会变得比较安静。喜欢待在家里，努力朝着举办大型个人演唱会的梦想前进。",
+    birthday: "4月22日",
+    debut: "2019年12月27日",
+    height: "149cm",
+    unit: "4期生",
+    illustrator: "おしおしお",
+    fanName: "へい民",
+    official: "https://hololive.hololivepro.com/talents/amane-kanata/"
+  },
+
+    "kiryu-coco": {
+    description: "从异世界来到日本进行语言留学的小龙。对人类文化非常感兴趣，重视仁义与任侠精神。性格豪爽，喜欢与其他成员交流，也以独特的娱乐企划闻名。",
+    birthday: "6月17日",
+    debut: "2019年12月28日",
+    height: "180cm（龙形态约7米）",
+    unit: "4期生",
+    illustrator: "yaman**",
+    fanName: "たつのこ",
+    official: "https://hololive.hololivepro.com/talents/kiryu-coco/"
+  },
+
+  "tsukumo-sana": {
+    description: "空间概念的代言人，曾经是Council的一员。作为最初由众神创造的概念之一，她来到人类世界研究占星学，也对宇宙、天文学和艺术充满兴趣。",
+    birthday: "6月10日",
+    debut: "2021年8月23日",
+    height: "169cm",
+    unit: "Council",
+    illustrator: "pako",
+    fanName: "Sanallite",
+    official: "https://hololive.hololivepro.com/talents/tsukumo-sana/"
+  },
+
+  "ceres-fauna": {
+    description: "自然的守护者，是一位麒麟德鲁伊。为了让人类重新亲近自然，她通过网络与大家交流。拥有温柔治愈的声音，也喜欢动物、绘画和音乐。",
+    birthday: "3月21日",
+    debut: "2021年8月23日",
+    height: "164cm",
+    unit: "Promise",
+    illustrator: "遠坂あさぎ",
+    fanName: "Saplings",
+    official: "https://hololive.hololivepro.com/talents/ceres-fauna/"
+  },
+
+  "nanashi-mumei": {
+    description: "文明的守护者，是一只见证过无数历史事件的旅行猫头鹰。漫长的旅途中，她逐渐遗忘了许多过去的记忆，但现在很享受与人类文明互动的日常生活。",
+    birthday: "8月4日",
+    debut: "2021年8月23日",
+    height: "156cm",
+    unit: "Promise",
+    illustrator: "azure",
+    fanName: "Hoomans",
+    official: "https://hololive.hololivepro.com/talents/nanashi-mumei/"
+  },
+
+  "gawr-gura": {
+    description: "来自失落的亚特兰蒂斯的鲨鱼少女，因为觉得海底世界太无聊而游向地面。喜欢海洋生物，拥有可爱的鲨鱼帽和独特的幽默感，是hololive English Myth的成员。",
+    birthday: "6月20日",
+    debut: "2020年9月13日",
+    height: "141cm",
+    unit: "Myth",
+    illustrator: "甘城なつき",
+    fanName: "chumbuds",
+    official: "https://hololive.hololivepro.com/talents/gawr-gura/"
+  },
+
+  "hiodoshi-ao": {
+    description: "ReGLOSS的漫画家担当。虽然平时努力表现得冷酷帅气，但实际上是个十分热爱二次元文化的宅系少女。很在意自己在别人眼中的形象，也喜欢绘画和创作。",
+    birthday: "2月27日",
+    debut: "2023年9月9日",
+    height: "171cm",
+    unit: "ReGLOSS",
+    illustrator: "むっしゅ",
+    fanName: "読者",
+    official: "https://hololive.hololivepro.com/talents/hiodoshi-ao/"
+  },
+
+  "civia": {
+    description: "来自hololive China的独角兽少女，希望给大家带来快乐与美好的体验。作为纯洁的象征，她对周围人的情绪变化非常敏感，也喜欢通过直播与观众交流。",
+    birthday: "11月18日",
+    debut: "2019年11月1日（Bilibili）",
+    height: "157cm",
+    unit: "hololive China 1期生",
+    illustrator: "フカヒレ",
+    fanName: "Knights",
+    official: "https://hololive.hololivepro.com/talents"
+  },
+
+  "artia": {
+    description: "来自异世界的冰魔法师，拥有操纵冰雪的能力。外表看起来十分擅长社交，但实际上有些怕生。喜欢通过游戏进行修行，也热衷于游戏直播。",
+    birthday: "3月15日",
+    debut: "2020年4月11日",
+    height: "144cm",
+    unit: "hololive China 2期生",
+    illustrator: "Paryi",
+    fanName: "Ice Cream",
+    official: "https://hololive.hololivepro.com/talents"
+  },
+
+  "yogiri": {
+    description: "看起来像不良少女，实际上拥有温柔而热情的内心。非常重视自己珍惜的人和事物，遇到需要保护的对象时会表现得十分坚定。",
+    birthday: "4月1日",
+    debut: "2019年9月28日（Bilibili）",
+    height: "164cm",
+    unit: "hololive China 1期生",
+    illustrator: "本田ロアロ",
+    fanName: "奶猫粮",
+    official: "https://hololive.hololivepro.com/talents"
+  },
+
+  "doris": {
+    description: "来自深海的活泼人鱼公主。为了了解陆地世界，她变成双腿行走的模样来到大家身边。性格开朗，对陆地生活充满好奇。",
+    birthday: "6月1日",
+    debut: "2020年3月6日",
+    height: "156cm",
+    unit: "hololive China 2期生",
+    illustrator: "瓦瓦子ooc",
+    fanName: "Caviar",
+    official: "https://hololive.hololivepro.com/talents"
+  },
+
+    "rosalyn": {
+    description: "来自异世界的图书管理员。为了拓展自己的见识，她开始旅行并探索不同的世界。在旅行途中，她迷上了集换式卡牌游戏（TCG），于是决定留在人类世界，梦想参加世界级TCG比赛。",
+    birthday: "12月10日",
+    debut: "2020年3月6日（资料记载的出道日期，另有4月7日的记录）",
+    height: "160cm",
+    unit: "hololive China 2期生",
+    illustrator: "Chon（ちょん*）",
+    fanName: "待核实",
+    official: "https://hololive.hololivepro.com/talents"
+  },
+
+  "spade-echo": {
+    description: "外表华丽、身份神秘的怪盗少女，代号为Spade Echo。平时则是一名普通的高中生。喜欢游戏和聊天，拥有活泼而富有个性的直播风格。",
+    birthday: "5月30日",
+    debut: "2020年1月30日",
+    height: "145cm",
+    unit: "hololive China 1期生",
+    illustrator: "神楽七奈（Kagura Nana）",
+    fanName: "Phantom Thieves（盗影团）",
+    official: "https://hololive.hololivepro.com/talents"
+  }
+};
 const official="https://hololive.hololivepro.com/talents";
 const $=id=>document.getElementById(id);
 
@@ -303,45 +1185,91 @@ function render(){
 }
 
 function show(m){
-  $("detail").innerHTML=`
+  const p = profiles[m.slug] || {};
+
+  const esc = value => String(value ?? "待补充")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  const field = (label, value) => `
+    <div class="profile-row">
+      <strong>${label}</strong>
+      <span>${esc(value)}</span>
+    </div>
+  `;
+
+  const description = p.description || p.setting || "暂无人物设定";
+  const personality = p.personality || "待补充";
+  const hobbies = p.hobbies || "待补充";
+  const streams = p.streams || "待补充";
+  const works = p.works || "待补充";
+  const officialUrl = p.officialUrl || p.official || official;
+
+  $("detail").innerHTML = `
     <div class="detail-top">
-      <img class="detail-img" src="${fullImagePath(m)}" alt="${m.zh}"
+      <img class="detail-img"
+        src="${fullImagePath(m)}"
+        alt="${esc(m.zh)}"
         onerror="this.style.display='none'">
+
       <div>
-        <h2>${m.zh}</h2>
-        <div>${m.en}</div>
+        <h2>${esc(m.zh)}</h2>
+        <div>${esc(m.en)}</div>
+
         <div class="meta">
-          <span class="tag">${m.region}</span>
-          <span class="tag">${m.generation}</span>
-          <span class="tag">${m.status}</span>
+          <span class="tag">${esc(m.region)}</span>
+          <span class="tag">${esc(m.generation)}</span>
+          <span class="tag">${esc(m.status)}</span>
         </div>
       </div>
     </div>
 
-    <p>
-      <b>成员基础资料</b><br>
-      中文名称：${m.zh}<br>
-      英文名称：${m.en}<br>
-      所属地区：${m.region}<br>
-      所属世代 / 团体：${m.generation}<br>
-      活动状态：${m.status}
-    </p>
+    <h3>成员基本资料</h3>
 
-    <p>
-      详细人物设定、生日、身高、粉丝名称、出道日期等资料，
-      将以官方个人资料逐项核实后补充。
-    </p>
+    ${field("中文名称", m.zh)}
+    ${field("英文名称", m.en)}
+    ${field("生日", p.birthday)}
+    ${field("身高", p.height)}
+    ${field("出道日期", p.debut)}
+    ${field("所属团体", p.unit || m.generation)}
+    ${field("角色设计师", p.illustrator)}
+    ${field("粉丝名称", p.fanName)}
+
+    <h3>人物介绍</h3>
+    <p>${esc(description)}</p>
+
+    <h3>性格特色</h3>
+    <p>${esc(personality)}</p>
+
+    <h3>兴趣爱好</h3>
+    <p>${esc(hobbies)}</p>
+
+    <h3>擅长直播类型</h3>
+    <p>${esc(streams)}</p>
+
+    <h3>代表作品与活动</h3>
+    <p>${esc(works)}</p>
+
+    <h3>代表口头禅</h3>
+    <p>${esc(p.catchphrase)}</p>
 
     <div class="actions">
-      <a href="${official}" target="_blank" rel="noopener">
-        官方成员目录 ↗
+      <a href="${esc(officialUrl)}"
+        target="_blank"
+        rel="noopener">
+        官方个人资料 ↗
       </a>
+
       <button class="close"
         onclick="document.getElementById('modal').close()">
         关闭
       </button>
     </div>
   `;
+
   $("modal").showModal();
 }
 
