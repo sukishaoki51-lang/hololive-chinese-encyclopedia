@@ -1,293 +1,348 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>成员图鉴 | Hololive 中文互动图鉴</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hololive 中文互动图鉴｜成员</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f2f8ff;--card:#fff;--ink:#26384e;
+  --muted:#788ba1;--blue:#91c9f2;--line:#e1edf8;
+}
+*{box-sizing:border-box}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:#234b78;
-  background:linear-gradient(180deg,#eaf5ff,#f8fcff);
+  margin:0;background:linear-gradient(180deg,#e8f5ff,#f7faff 350px);
+  color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,
+  "Noto Sans SC","Yu Gothic",sans-serif;
 }
-a{text-decoration:none;color:inherit}
-header{
-  position:sticky;top:0;z-index:10;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:15px;padding:17px 5%;
-  background:rgba(255,255,255,.96);
-  box-shadow:0 3px 16px #8dbde326;
+header{text-align:center;padding:30px 15px 24px}
+header a{color:#568dbb;text-decoration:none}
+h1{font-size:clamp(26px,5vw,38px);margin:12px 0 7px}
+.sub{font-size:14px;color:var(--muted)}
+main{max-width:1200px;margin:auto;padding:0 16px 50px}
+.tools{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;
+  background:white;border:1px solid var(--line);
+  border-radius:18px;padding:16px;
 }
-.logo{font-size:20px;font-weight:900;color:#174b83}
-.logo span{color:#36a8eb}
-nav{display:flex;gap:20px;font-size:14px;font-weight:700}
-nav a:hover{color:#36a8eb}
-.page-hero{
-  text-align:center;padding:55px 20px 38px;
-  background:linear-gradient(135deg,#d9efff,#f7fbff,#d9efff);
+input,select{
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:12px;background:#fbfdff;color:var(--ink);
+  font-size:14px;
 }
-.page-hero h1{font-size:36px;margin-bottom:12px}
-.page-hero p{color:#7895b2;line-height:1.8}
-main{max-width:1180px;margin:auto;padding:35px 22px 60px}
-.filters{
-  padding:24px;background:white;border:1px solid #d3eaff;
-  border-radius:20px;box-shadow:0 6px 20px #4d91c51a;
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:18px 2px}
+.pill{background:#e7f3ff;padding:6px 11px;border-radius:30px;
+  font-size:12px;color:#527da2}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{
+  background:white;border:1px solid var(--line);border-radius:17px;
+  overflow:hidden;cursor:pointer;transition:.2s;
+  box-shadow:0 5px 18px #9dbbd51c;
 }
-.filter-title{font-weight:800;margin-bottom:15px}
-.regions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.region-btn{
-  border:1px solid #c8e4fa;background:#f5faff;color:#4f779b;
-  border-radius:22px;padding:10px 23px;font-weight:700;cursor:pointer;
+.card:hover{transform:translateY(-4px)}
+.portrait{
+  height:230px;background:linear-gradient(145deg,#e2f2ff,#f8eafa);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
 }
-.region-btn.active{background:#329fe5;color:white;border-color:#329fe5}
-.group-select{
-  width:100%;max-width:350px;padding:12px 15px;
-  border:1px solid #c8e4fa;border-radius:12px;
-  background:#f8fcff;color:#315b82;font-size:15px;
-}
-.result-info{
-  display:flex;justify-content:space-between;align-items:center;
-  margin:30px 0 18px;color:#7291ad;font-size:14px;
-}
-.member-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;
-}
-.member-card{
-  overflow:hidden;border:1px solid #d1e8fc;border-radius:19px;
-  background:white;box-shadow:0 5px 18px #5597c51a;
-  transition:.2s;
-}
-.member-card:hover{transform:translateY(-5px)}
-.member-art{
-  aspect-ratio:1/1;display:flex;align-items:center;
-  justify-content:center;flex-direction:column;gap:12px;
-  background:linear-gradient(145deg,#e3f4ff,#cceaff);
-}
-.member-symbol{
-  width:85px;height:85px;border-radius:50%;
-  display:grid;place-items:center;background:#ffffffa8;
-  color:#329fe5;font-size:32px;font-weight:900;
-}
-.member-art small{color:#7195b5}
-.member-info{padding:16px;text-align:center}
-.member-info h3{font-size:18px;margin-bottom:5px}
-.member-info .jp{font-size:12px;color:#7895b2}
-.member-info .en{font-size:12px;color:#7895b2;margin-top:3px}
-.member-meta{margin-top:12px;font-size:12px;color:#6689a9;line-height:1.8}
+.portrait img{width:100%;height:100%;object-fit:contain;padding:8px}
+.placeholder{font-size:55px;font-weight:bold;color:#83b5dc}
 .status{
-  display:inline-block;margin-top:9px;padding:4px 12px;
-  border-radius:20px;background:#e7f7ee;color:#32875b;
-  font-size:11px;font-weight:700;
+  position:absolute;top:10px;left:10px;background:#ffffffed;
+  padding:5px 9px;border-radius:20px;font-size:11px;
 }
-.pagination{
-  display:flex;justify-content:center;align-items:center;
-  flex-wrap:wrap;gap:8px;margin-top:35px;
+.info{padding:13px 14px 16px}
+.zh{font-weight:750;font-size:17px}
+.en{font-size:12px;color:var(--muted);margin-top:4px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11px;background:#edf6ff;border-radius:7px;
+  padding:4px 7px;color:#527da2}
+.empty{text-align:center;padding:50px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;
+  padding:25px 15px;line-height:1.9}
+dialog{
+  border:0;border-radius:22px;max-width:680px;
+  width:calc(100% - 28px);padding:0;
+  box-shadow:0 20px 80px #263d5a55;
 }
-.page-btn{
-  min-width:38px;height:38px;padding:0 12px;
-  border:1px solid #cde5f8;border-radius:10px;
-  background:white;color:#47769e;cursor:pointer;
+dialog::backdrop{background:#24364d88}
+.detail{padding:22px}
+.detail-top{display:flex;gap:18px;align-items:flex-start}
+.detail-img{
+  width:165px;height:215px;object-fit:contain;
+  background:#eef7ff;border-radius:14px;
 }
-.page-btn.active{background:#329fe5;color:white;border-color:#329fe5}
-.empty{text-align:center;padding:60px 15px;color:#7895b2}
-footer{
-  text-align:center;padding:27px 15px;
-  background:#194f83;color:#dcefff;font-size:12px;line-height:2;
+.detail h2{margin:2px 0 8px}
+.detail p{line-height:1.8;color:#596b81}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.actions a,.close{
+  padding:10px 14px;border-radius:10px;border:0;
+  background:#e8f4ff;color:#315d82;text-decoration:none;
+  font-size:13px;
 }
-@media(max-width:900px){
-  .member-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  header{flex-wrap:wrap}
-  nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}
+.close{background:#f5eaf2}
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .tools{grid-template-columns:1fr 1fr}
 }
-@media(max-width:600px){
-  .member-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  main{padding:24px 13px 45px}
-  .page-hero h1{font-size:29px}
-  .member-info{padding:12px 7px}
-  .member-info h3{font-size:15px}
-  .member-symbol{width:65px;height:65px}
+@media(max-width:560px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .portrait{height:190px}
+  .tools{grid-template-columns:1fr 1fr}
+  .detail-top{display:block}
+  .detail-img{width:100%;height:220px;margin-bottom:12px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <a class="logo" href="index.html">▶ Hololive<br><span>中文互动图鉴</span></a>
-  <nav>
-    <a href="index.html">首页</a>
-    <a href="members.html">成员图鉴</a>
-    <a href="groups.html">团体图鉴</a>
-    <a href="games.html">游戏图鉴</a>
-  </nav>
+  <a href="index.html">← 返回图鉴首页</a>
+  <h1>Hololive 成员图鉴</h1>
+  <div class="sub">认识 Hololive 的成员与历史阵容</div>
 </header>
 
-<section class="page-hero">
-  <h1>成员图鉴</h1>
-  <p>认识 Hololive 的成员，探索她们的角色资料与活动经历。</p>
-</section>
-
 <main>
-  <section class="filters">
-    <div class="filter-title">选择所属地区</div>
-    <div class="regions">
-      <button class="region-btn active" data-region="JP">JP 日本</button>
-      <button class="region-btn" data-region="EN">EN 英语</button>
-      <button class="region-btn" data-region="ID">ID 印度尼西亚</button>
-    </div>
-
-    <div class="filter-title">选择团体</div>
-    <select class="group-select" id="groupSelect">
-      <option value="all">全部团体</option>
+  <section class="tools">
+    <input id="q" placeholder="搜索中文名 / 英文名">
+    <select id="region">
+      <option value="">全部地区</option>
+      <option value="JP">日本 JP</option>
+      <option value="ID">印尼 ID</option>
+      <option value="EN">英语 EN</option>
+      <option value="CN">中国 CN</option>
+    </select>
+    <select id="status">
+      <option value="">全部状态</option>
+      <option value="现役">现役</option>
+      <option value="毕业">毕业</option>
+      <option value="配信活动结束">配信活动结束</option>
+    </select>
+    <select id="generation">
+      <option value="">全部世代 / 团体</option>
     </select>
   </section>
 
-  <div class="result-info">
-    <span id="resultCount">成员列表</span>
-    <span>每页 12 位</span>
-  </div>
-
-  <section class="member-grid" id="memberGrid"></section>
-  <div class="pagination" id="pagination"></div>
+  <div class="counts" id="counts"></div>
+  <section class="grid" id="grid"></section>
+  <div class="empty" id="empty" hidden>没有找到符合条件的成员。</div>
 </main>
 
+<dialog id="modal">
+  <div class="detail" id="detail"></div>
+</dialog>
+
 <footer>
-  Hololive 中文互动图鉴<br>
-  本网站为非官方粉丝项目，不代表 COVER Corporation 或 Hololive 官方。<br>
-  角色及相关作品版权归各自权利人所有。
+  本网站为非官方粉丝制作的资料整理项目，与 COVER株式会社及 hololive production 无隶属关系。<br>
+  图片请使用获得许可或确认允许使用的公开素材。<br>
+  官方资料：
+  <a href="https://hololive.hololivepro.com/talents" target="_blank">Hololive 官方成员目录</a>
 </footer>
 
 <script>
-// 当前为页面布局测试用示例资料，后续将替换为核实后的正式成员数据库。
-const members = [
-  {
-    cn:"星街彗星",jp:"星街すいせい",en:"Hoshimachi Suisei",
-    region:"JP",group:"0期生",status:"现役",symbol:"S"
-  },
-  {
-    cn:"时乃空",jp:"ときのそら",en:"Tokino Sora",
-    region:"JP",group:"0期生",status:"现役",symbol:"T"
-  },
-  {
-    cn:"萝卜子",jp:"ロボ子さん",en:"Roboco-san",
-    region:"JP",group:"0期生",status:"现役",symbol:"R"
-  },
-  {
-    cn:"尾丸波尔卡",jp:"尾丸ポルカ",en:"Omaru Polka",
-    region:"JP",group:"5期生",status:"现役",symbol:"P"
-  },
-  {
-    cn:"伊丽莎白",jp:"Elizabeth Rose Blood",
-    en:"Elizabeth Rose Blood",
-    region:"EN",group:"Justice",status:"现役",symbol:"E"
-  },
-  {
-    cn:"虎金妃笑虎",jp:"虎金妃笑虎",en:"Koganei Niko",
-    region:"JP",group:"FLOW GLOW",status:"现役",symbol:"N"
-  }
-];
+/*
+成员数据格式：
+英文名|中文名|地区|世代|状态|图片文件名
+图片放在 images/members/ 文件夹中。
+*/
 
-let currentRegion="JP";
-let currentPage=1;
-const pageSize=12;
+const raw = `
+Tokino Sora|时乃空|JP|0期生|现役|tokino-sora
+Robocosan|萝卜子|JP|0期生|现役|robocosan
+AZKi|AZKi|JP|0期生|现役|azki
+Sakura Miko|樱巫女|JP|0期生|现役|sakura-miko
+Hoshimachi Suisei|星街彗星|JP|0期生|现役|hoshimachi-suisei
+Aki Rosenthal|亚绮·罗森塔尔|JP|1期生|现役|aki-rosenthal
+Akai Haato|赤井心|JP|1期生|现役|akai-haato
+Shirakami Fubuki|白上吹雪|JP|1期生 / GAMERS|现役|shirakami-fubuki
+Natsuiro Matsuri|夏色祭|JP|1期生|现役|natsuiro-matsuri
+Nakiri Ayame|百鬼绫目|JP|2期生|现役|nakiri-ayame
+Yuzuki Choco|癒月巧可|JP|2期生|现役|yuzuki-choco
+Oozora Subaru|大空昴|JP|2期生|现役|oozora-subaru
+Ookami Mio|大神澪|JP|GAMERS|现役|ookami-mio
+Nekomata Okayu|猫又小粥|JP|GAMERS|现役|nekomata-okayu
+Inugami Korone|戌神沁音|JP|GAMERS|现役|inugami-korone
+Usada Pekora|兔田佩克拉|JP|3期生|现役|usada-pekora
+Shiranui Flare|不知火芙蕾雅|JP|3期生|现役|shiranui-flare
+Shirogane Noel|白银诺艾尔|JP|3期生|现役|shirogane-noel
+Houshou Marine|宝钟玛琳|JP|3期生|现役|houshou-marine
+Tsunomaki Watame|角卷绵芽|JP|4期生|现役|tsunomaki-watame
+Tokoyami Towa|常闇永远|JP|4期生|现役|tokoyami-towa
+Himemori Luna|姬森璐娜|JP|4期生|现役|himemori-luna
+Yukihana Lamy|雪花菈米|JP|5期生|现役|yukihana-lamy
+Momosuzu Nene|桃铃音音|JP|5期生|现役|momosuzu-nene
+Shishiro Botan|狮白牡丹|JP|5期生|现役|shishiro-botan
+Omaru Polka|尾丸波尔卡|JP|5期生|现役|omaru-polka
+La+ Darknesss|拉普拉斯·暗黑|JP|秘密结社holoX|现役|laplus-darknesss
+Takane Lui|高岭露依|JP|秘密结社holoX|现役|takane-lui
+Hakui Koyori|博衣小夜璃|JP|秘密结社holoX|现役|hakui-koyori
+Kazama Iroha|风真伊吕波|JP|秘密结社holoX|现役|kazama-iroha
+Sakamata Chloe|沙花叉克萝耶|JP|秘密结社holoX|配信活动结束|sakamata-chloe
+Otonose Kanade|音乃濑奏|JP|ReGLOSS|现役|otonose-kanade
+Ichijou Ririka|一条莉莉华|JP|ReGLOSS|现役|ichijou-ririka
+Juufuutei Raden|儒乌风亭螺钿|JP|ReGLOSS|现役|juufuutei-raden
+Todoroki Hajime|轰一|JP|ReGLOSS|现役|todoroki-hajime
+Isaki Riona|响咲莉央奈|JP|FLOW GLOW|现役|isaki-riona
+Koganei Niko|虎金妃笑虎|JP|FLOW GLOW|现役|koganei-niko
+Mizumiya Su|水宫枢|JP|FLOW GLOW|现役|mizumiya-su
+Rindo Chihaya|轮堂千速|JP|FLOW GLOW|现役|rindo-chihaya
+Kikirara Vivi|绮々罗罗薇薇|JP|FLOW GLOW|现役|kikirara-vivi
+Ayunda Risu|阿优达·莉丝|ID|AREA15|现役|ayunda-risu
+Moona Hoshinova|穆娜·霍希诺娃|ID|AREA15|现役|moona-hoshinova
+Airani Iofifteen|艾拉妮·伊欧菲|ID|AREA15|现役|airani-iofifteen
+Kureiji Ollie|库蕾姬·奥莉|ID|holoro|现役|kureiji-ollie
+Anya Melfissa|阿妮娅·梅尔菲莎|ID|holoro|现役|anya-melfissa
+Pavolia Reine|帕沃莉亚·蕾妮|ID|holoro|现役|pavolia-reine
+Vestia Zeta|贝斯缇娅·泽塔|ID|holoh3ro|现役|vestia-zeta
+Kaela Kovalskia|卡艾拉·科瓦尔斯基娅|ID|holoh3ro|现役|kaela-kovalskia
+Kobo Kanaeru|柯博·卡纳埃鲁|ID|holoh3ro|现役|kobo-kanaeru
+Mori Calliope|森美声|EN|Myth|现役|mori-calliope
+Takanashi Kiara|小鸟游琪亚拉|EN|Myth|现役|takanashi-kiara
+Ninomae Ina’nis|一伊那尔栖|EN|Myth|现役|ninomae-inanis
+Watson Amelia|华生·阿梅莉亚|EN|Myth|配信活动结束|watson-amelia
+IRyS|IRyS|EN|Promise|现役|irys
+Ouro Kronii|欧若·克罗尼|EN|Promise|现役|ouro-kronii
+Hakos Baelz|哈珂丝·贝尔兹|EN|Promise|现役|hakos-baelz
+Shiori Novella|诗莉莉·诺维拉|EN|Advent|现役|shiori-novella
+Koseki Bijou|古石碧珠|EN|Advent|现役|koseki-bijou
+Nerissa Ravencroft|妮莉莎·莱文克罗夫特|EN|Advent|现役|nerissa-ravencroft
+Fuwawa Abyssgard|芙哇哇·阿比斯嘉德|EN|Advent|现役|fuwawa-abyssgard
+Mococo Abyssgard|萌萌子·阿比斯嘉德|EN|Advent|现役|mococo-abyssgard
+Elizabeth Rose Bloodflame|伊丽莎白·玫瑰·血焰|EN|Justice|现役|elizabeth-rose-bloodflame
+Gigi Murin|吉吉·穆林|EN|Justice|现役|gigi-murin
+Cecilia Immergreen|塞西莉亚·伊默格林|EN|Justice|现役|cecilia-immergreen
+Raora Panthera|劳拉·潘特拉|EN|Justice|现役|raora-panthera
+Minato Aqua|湊阿库娅|JP|2期生|毕业|minato-aqua
+Murasaki Shion|紫咲诗音|JP|2期生|毕业|murasaki-shion
+Amane Kanata|天音彼方|JP|4期生|毕业|amane-kanata
+Kiryu Coco|桐生可可|JP|4期生|毕业|kiryu-coco
+Tsukumo Sana|九十九佐命|EN|Council|毕业|tsukumo-sana
+Ceres Fauna|塞蕾丝·法娜|EN|Promise|毕业|ceres-fauna
+Nanashi Mumei|七诗无名|EN|Promise|毕业|nanashi-mumei
+Gawr Gura|噶呜·古拉|EN|Myth|毕业|gawr-gura
+Hiodoshi Ao|火威青|JP|ReGLOSS|毕业|hiodoshi-ao
+Civia|希薇娅|CN|hololive China|毕业|civia
+Artia|阿媂娅|CN|hololive China|毕业|artia
+Yogiri|夜霧|CN|hololive China|毕业|yogiri
+Doris|朵莉丝|CN|hololive China|毕业|doris
+Rosalyn|罗莎琳|CN|hololive China|毕业|rosalyn
+Spade Echo|黑桃影|CN|hololive China|毕业|spade-echo
+`;
 
-const grid=document.getElementById("memberGrid");
-const groupSelect=document.getElementById("groupSelect");
-const pagination=document.getElementById("pagination");
+const members=raw.trim().split("\n").map(line=>{
+  const [en,zh,region,generation,status,slug]=line.split("|");
+  return {en,zh,region,generation,status,slug};
+});
 
-function getFilteredMembers(){
-  const selectedGroup=groupSelect.value;
-  return members.filter(member=>
-    member.region===currentRegion &&
-    (selectedGroup==="all"||member.group===selectedGroup)
-  );
-}
+const official="https://hololive.hololivepro.com/talents";
+const $=id=>document.getElementById(id);
 
-function updateGroups(){
-  const groups=[...new Set(
-    members.filter(m=>m.region===currentRegion).map(m=>m.group)
-  )];
-  groupSelect.innerHTML='<option value="all">全部团体</option>';
-  groups.forEach(group=>{
-    const option=document.createElement("option");
-    option.value=group;
-    option.textContent=group;
-    groupSelect.appendChild(option);
-  });
+const generations=[...new Set(members.map(m=>m.generation))].sort();
+generations.forEach(g=>{
+  const option=document.createElement("option");
+  option.value=g;
+  option.textContent=g;
+  $("generation").append(option);
+});
+
+function imagePath(m){
+  return `images/members/${m.slug}.png`;
 }
 
 function render(){
-  const filtered=getFilteredMembers();
-  const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
-  currentPage=Math.min(currentPage,totalPages);
-  const start=(currentPage-1)*pageSize;
-  const visible=filtered.slice(start,start+pageSize);
+  const q=$("q").value.trim().toLowerCase();
+  const region=$("region").value;
+  const status=$("status").value;
+  const generation=$("generation").value;
 
-  document.getElementById("resultCount").textContent=
-    `共找到 ${filtered.length} 位成员`;
+  const filtered=members.filter(m=>
+    (!q||(m.zh+m.en).toLowerCase().includes(q))&&
+    (!region||m.region===region)&&
+    (!status||m.status===status)&&
+    (!generation||m.generation===generation)
+  );
 
-  grid.innerHTML="";
+  $("counts").innerHTML=
+    `<span class="pill">资料记录：${members.length} 位</span>
+     <span class="pill">当前显示：${filtered.length} 位</span>`;
 
-  if(visible.length===0){
-    grid.innerHTML='<div class="empty">暂时没有符合条件的成员资料。</div>';
-  }
-
-  visible.forEach(member=>{
-    const card=document.createElement("article");
-    card.className="member-card";
-    card.innerHTML=`
-      <div class="member-art">
-        <div class="member-symbol">${member.symbol}</div>
-        <small>角色图片待补充</small>
+  $("grid").innerHTML=filtered.map(m=>`
+    <article class="card" data-slug="${m.slug}" tabindex="0">
+      <div class="portrait">
+        <img src="${imagePath(m)}" alt="${m.zh}"
+          onerror="this.remove();this.parentElement.insertAdjacentHTML('beforeend','<span class=placeholder>${m.zh.slice(0,1)}</span>')">
+        <span class="status">${m.status}</span>
       </div>
-      <div class="member-info">
-        <h3>${member.cn}</h3>
-        <div class="jp">${member.jp}</div>
-        <div class="en">${member.en}</div>
-        <div class="member-meta">
-          ${member.region} · ${member.group}
+      <div class="info">
+        <div class="zh">${m.zh}</div>
+        <div class="en">${m.en}</div>
+        <div class="meta">
+          <span class="tag">${m.region}</span>
+          <span class="tag">${m.generation}</span>
         </div>
-        <span class="status">${member.status}</span>
-      </div>`;
-    grid.appendChild(card);
-  });
+      </div>
+    </article>
+  `).join("");
 
-  pagination.innerHTML="";
-  for(let i=1;i<=totalPages;i++){
-    const button=document.createElement("button");
-    button.className="page-btn"+(i===currentPage?" active":"");
-    button.textContent=i;
-    button.addEventListener("click",()=>{
-      currentPage=i;
-      render();
+  $("empty").hidden=filtered.length>0;
+
+  document.querySelectorAll(".card").forEach(card=>{
+    const open=()=>show(members.find(m=>m.slug===card.dataset.slug));
+    card.addEventListener("click",open);
+    card.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" ")open();
     });
-    pagination.appendChild(button);
-  }
+  });
 }
 
-document.querySelectorAll(".region-btn").forEach(button=>{
-  button.addEventListener("click",()=>{
-    currentRegion=button.dataset.region;
-    currentPage=1;
-    document.querySelectorAll(".region-btn").forEach(b=>
-      b.classList.toggle("active",b===button)
-    );
-    updateGroups();
-    render();
-  });
+function show(m){
+  $("detail").innerHTML=`
+    <div class="detail-top">
+      <img class="detail-img" src="${imagePath(m)}" alt="${m.zh}"
+        onerror="this.style.display='none'">
+      <div>
+        <h2>${m.zh}</h2>
+        <div>${m.en}</div>
+        <div class="meta">
+          <span class="tag">${m.region}</span>
+          <span class="tag">${m.generation}</span>
+          <span class="tag">${m.status}</span>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      <b>成员基础资料</b><br>
+      中文名称：${m.zh}<br>
+      英文名称：${m.en}<br>
+      所属地区：${m.region}<br>
+      所属世代 / 团体：${m.generation}<br>
+      活动状态：${m.status}
+    </p>
+
+    <p>
+      详细人物设定、生日、身高、粉丝名称、出道日期等资料，
+      将以官方个人资料逐项核实后补充。
+    </p>
+
+    <div class="actions">
+      <a href="${official}" target="_blank" rel="noopener">
+        官方成员目录 ↗
+      </a>
+      <button class="close"
+        onclick="document.getElementById('modal').close()">
+        关闭
+      </button>
+    </div>
+  `;
+  $("modal").showModal();
+}
+
+["q","region","status","generation"].forEach(id=>{
+  $(id).addEventListener(id==="q"?"input":"change",render);
 });
 
-groupSelect.addEventListener("change",()=>{
-  currentPage=1;
-  render();
-});
-
-updateGroups();
 render();
 </script>
-
 </body>
 </html>
