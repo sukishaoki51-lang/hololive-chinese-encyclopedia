@@ -246,7 +246,12 @@ generations.forEach(g=>{
 });
 
 function imagePath(m){
-  return `images/members/${m.slug}.png`;
+  return `images/members/${m.slug}-card.jpg`;
+}
+
+function fullImagePath(m){
+  return `images/members/${m.slug}-full.jpg`;
+
 }
 
 function render(){
@@ -298,7 +303,7 @@ function render(){
 function show(m){
   $("detail").innerHTML=`
     <div class="detail-top">
-      <img class="detail-img" src="${imagePath(m)}" alt="${m.zh}"
+      <img class="detail-img" src="${fullImagePath(m)}" alt="${m.zh}"
         onerror="this.style.display='none'">
       <div>
         <h2>${m.zh}</h2>
