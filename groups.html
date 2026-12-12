@@ -715,6 +715,7 @@ document.querySelectorAll(".region-tabs button").forEach(button => {
 
 search.addEventListener("input", renderGroups);
 
+
 function openGroup(id) {
   const g = groups.find(item => item.id === id);
   if (!g) return;
@@ -723,22 +724,43 @@ function openGroup(id) {
   document.getElementById("modalRegion").textContent = g.region;
   document.getElementById("modalName").textContent = g.name;
   document.getElementById("modalEnglish").textContent = g.english;
-  document.getElementById("modalDescription").textContent = g.description;
+  document.getElementById("modalDescription").textContent = g.description || "";
+
+  document.getElementById("modalFacts").innerHTML = `
+    <div class="member-item">所属地区：${g.region}</div>
+    <div class="member-item">团体类别：${g.category || "待补充"}</div>
+    <div class="member-item">成立日期：${g.established || "待补充"}</div>
+  `;
+
+  document.getElementById("modalHistory").textContent =
+    g.history || "团体历史资料待补充";
+
+  document.getElementById("modalFeatures").innerHTML =
+    (g.features || []).map(item =>
+      `<div class="member-item">${item}</div>`
+    ).join("");
 
   document.getElementById("modalMembers").innerHTML =
-    g.members.length
-      ? g.members.map((name,index) => `
-          <div class="member-item">
-            ${index + 1}. ${name}
-            ${name.includes("毕业") || name.includes("配信活动结束")
-              ? "<small>历史成员</small>"
-              : ""}
-          </div>
-        `).join("")
-      : "<div class='member-item'>成员资料待补充</div>";
+    (g.members || []).map((member, index) => {
+      const isObject = typeof member === "object" && member !== null;
+      const name = isObject ? member.name : member;
+      const english = isObject ? member.english : "";
+      const debut = isObject ? member.debut : "";
+      const status = isObject ? member.status : "";
+
+      return `
+        <div class="member-item">
+          <strong>${index + 1}. ${name}</strong>
+          ${english ? `<small>${english}</small>` : ""}
+          ${debut ? `<small>初次出道：${debut}</small>` : ""}
+          ${status ? `<small>状态：${status}</small>` : ""}
+        </div>
+      `;
+    }).join("");
 
   document.getElementById("modal").classList.add("show");
 }
+
 
 function closeModal() {
   document.getElementById("modal").classList.remove("show");
