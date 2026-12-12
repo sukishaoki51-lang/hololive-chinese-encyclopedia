@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hololive 中文互动图鉴 | 团体图鉴</title>
+
+<style>
+:root {
+  --blue: #75bce9;
+  --dark: #315875;
+  --light: #eef8ff;
+  --white: #ffffff;
+  --text: #34495e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Arial", "Microsoft YaHei", sans-serif;
+  background: #f4faff;
+  color: var(--text);
+}
+
+header {
+  background: rgba(255,255,255,.95);
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 3px 15px #b9d8ed55;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #529ccc;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #58758b;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #399bd8;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 45px;
+  background: linear-gradient(135deg,#dff3ff,#f5eaff,#e4f8ff);
+}
+
+.hero h1 {
+  font-size: 34px;
+  color: #397ca8;
+  margin: 0 0 12px;
+}
+
+.hero p {
+  color: #66849a;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 20px 60px;
+}
+
+.region-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.region-tabs button {
+  border: 1px solid #c8e5f7;
+  background: white;
+  color: #5486a8;
+  padding: 10px 24px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.region-tabs button.active,
+.region-tabs button:hover {
+  background: #79bfe9;
+  color: white;
+  border-color: #79bfe9;
+}
+
+.search-box {
+  display: block;
+  width: min(450px,100%);
+  margin: 0 auto 35px;
+  padding: 13px 18px;
+  border: 1px solid #c8e2f3;
+  border-radius: 25px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box:focus {
+  border-color: #70b9e8;
+}
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(235px,1fr));
+  gap: 24px;
+}
+
+.group-card {
+  background: white;
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #a8cce533;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.group-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px #8bbbd955;
+}
+
+.group-cover {
+  height: 165px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 15px;
+  color: white;
+  background: linear-gradient(135deg,#81c9ee,#b7a8ec);
+}
+
+.group-cover .region {
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: .9;
+}
+
+.group-cover h2 {
+  font-size: 27px;
+  margin: 12px 0 5px;
+}
+
+.group-cover .english {
+  font-size: 12px;
+  opacity: .9;
+}
+
+.group-info {
+  padding: 18px;
+}
+
+.group-info h3 {
+  margin: 0 0 9px;
+  color: #477fa5;
+  font-size: 19px;
+}
+
+.group-info p {
+  margin: 0;
+  color: #7c91a2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.group-count {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 5px 11px;
+  border-radius: 15px;
+  background: #e8f5fd;
+  color: #5498c4;
+  font-size: 12px;
+}
+
+.empty {
+  text-align: center;
+  padding: 50px 10px;
+  color: #829bad;
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: white;
+  color: #8ba3b4;
+  font-size: 12px;
+}
+
+/* 团体详情弹窗 */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #18364c99;
+  z-index: 20;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal.show {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.modal-content {
+  background: white;
+  width: min(650px,100%);
+  margin: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px #18364c44;
+}
+
+.modal-cover {
+  padding: 35px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg,#81c9ee,#b7a8ec);
+}
+
+.modal-cover h2 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.modal-body {
+  padding: 25px;
+}
+
+.modal-body h3 {
+  color: #4e91ba;
+  margin-top: 20px;
+}
+
+.member-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 9px;
+}
+
+.member-item {
+  background: #eff8fe;
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 14px;
+}
+
+.member-item small {
+  display: block;
+  margin-top: 5px;
+  color: #8ba0b0;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.modal-buttons a,
+.modal-buttons button {
+  border: 0;
+  border-radius: 20px;
+  padding: 11px 19px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.member-link {
+  background: #75bce9;
+  color: white;
+}
+
+.close-btn {
+  background: #edf3f7;
+  color: #567084;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+  nav {
+    gap: 14px;
+  }
+  .hero h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Hololive 中文互动图鉴</div>
+  <nav>
+    <a href="index.html">首页</a>
+    <a href="members.html">成员图鉴</a>
+    <a href="groups.html">团体图鉴</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>hololive 团体图鉴</h1>
+  <p>探索不同地区、不同世代的团体与成员，了解她们的故事。</p>
+  <p>Discover the world of hololive groups.</p>
+</section>
+
+<main class="container">
+
+  <div class="region-tabs">
+    <button class="active" data-region="ALL">全部团体</button>
+    <button data-region="JP">日本 JP</button>
+    <button data-region="ID">印尼 ID</button>
+    <button data-region="EN">英语 EN</button>
+    <button data-region="CN">中国 CN</button>
+  </div>
+
+  <input
+    id="search"
+    class="search-box"
+    type="search"
+    placeholder="搜索团体名称或成员名称..."
+  >
+
+  <div id="groupGrid" class="group-grid"></div>
+  <div id="empty" class="empty">没有找到符合条件的团体。</div>
+
+</main>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-cover" id="modalCover">
+      <div id="modalRegion"></div>
+      <h2 id="modalName"></h2>
+      <div id="modalEnglish"></div>
+    </div>
+
+    <div class="modal-body">
+      <h3>团体介绍</h3>
+      <p id="modalDescription"></p>
+
+      <h3>成员名单</h3>
+      <div id="modalMembers" class="member-list"></div>
+
+      <div class="modal-buttons">
+        <a class="member-link" href="members.html#members">前往成员图鉴</a>
+        <button class="close-btn" onclick="closeModal()">关闭详情</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  本网站为非官方粉丝制作的 hololive 中文互动图鉴。
+  <br>
+  Hololive production 及相关角色的权利归其各自权利人所有。
+</footer>
+
+<script>
+const groups = [
+
+{
+id:"0th-gen",
+region:"JP",
+name:"0期生",
+english:"hololive 0th Generation",
+category:"世代",
+description:"由不同背景的成员组成的特别世代，是hololive早期发展中的重要团体。",
+members:["时乃空","萝卜子","AZKi","樱巫女","星街彗星"],
+color:"linear-gradient(135deg,#72c8ed,#a9b7ef)"
+},
+
+{
+id:"1st-gen",
+region:"JP",
+name:"1期生",
+english:"hololive 1st Generation",
+category:"世代",
+description:"hololive早期出道的成员组成的世代团体。",
+members:["亚绮·罗森塔尔","赤井心","白上吹雪","夏色祭"],
+color:"linear-gradient(135deg,#f3a8bd,#e9c2df)"
+},
+
+{
+id:"2nd-gen",
+region:"JP",
+name:"2期生",
+english:"hololive 2nd Generation",
+category:"世代",
+description:"由hololive二期生成员组成的世代团体。",
+members:["百鬼绫目","癒月巧可","大空昴","湊阿库娅（毕业）","紫咲诗音（毕业）"],
+color:"linear-gradient(135deg,#b5a3eb,#8cbce9)"
+},
+
+{
+id:"gamers",
+region:"JP",
+name:"GAMERS",
+english:"hololive GAMERS",
+category:"特别团体",
+description:"以游戏活动和游戏实况为特色的hololive团体。",
+members:["白上吹雪","大神澪","猫又小粥","戌神沁音"],
+color:"linear-gradient(135deg,#80c6c1,#7faee9)"
+},
+
+{
+id:"3rd-gen",
+region:"JP",
+name:"3期生",
+english:"hololive Fantasy",
+category:"世代",
+description:"以hololive Fantasy为代表的三期生团体。",
+members:["兔田佩克拉","不知火芙蕾雅","白银诺艾尔","宝钟玛琳"],
+color:"linear-gradient(135deg,#f0a9bd,#e8b2a1)"
+},
+
+{
+id:"4th-gen",
+region:"JP",
+name:"4期生",
+english:"hololive 4th Generation",
+category:"世代",
+description:"由四期生成员组成的团体。",
+members:["角卷绵芽","常闇永远","姬森璐娜","天音彼方（毕业）","桐生可可（毕业）"],
+color:"linear-gradient(135deg,#a7b6ed,#c4a5dc)"
+},
+
+{
+id:"5th-gen",
+region:"JP",
+name:"5期生",
+english:"hololive 5th Generation",
+category:"世代",
+description:"由五期生成员组成的团体。",
+members:["雪花菈米","桃铃音音","狮白牡丹","尾丸波尔卡"],
+color:"linear-gradient(135deg,#9cc9e9,#e9b6c7)"
+},
+
+{
+id:"holox",
+region:"JP",
+name:"秘密结社holoX",
+english:"Secret Society holoX",
+category:"组合",
+description:"以秘密结社为主题设定的hololive团体。",
+members:["拉普拉斯·暗黑","高岭露依","博衣小夜璃","风真伊吕波","沙花叉克萝耶（配信活动结束）"],
+color:"linear-gradient(135deg,#9b9bdc,#b6b8ed)"
+},
+
+{
+id:"regloss",
+region:"JP",
+name:"ReGLOSS",
+english:"ReGLOSS",
+category:"音乐团体",
+description:"hololive DEV_IS旗下的音乐团体，以音乐与创意活动为特色。",
+members:["音乃濑奏","一条莉莉华","儒乌风亭螺钿","轰一","火威青（毕业）"],
+color:"linear-gradient(135deg,#e8a7c0,#9db8ee)"
+},
+
+{
+id:"flowglow",
+region:"JP",
+name:"FLOW GLOW",
+english:"FLOW GLOW",
+category:"音乐团体",
+description:"hololive DEV_IS旗下的团体，成员以音乐和各自的个性展开活动。",
+members:["响咲莉央奈","虎金妃笑虎","水宫枢","轮堂千速","绮々罗罗薇薇"],
+color:"linear-gradient(135deg,#8e9fe8,#e4a9c8)"
+},
+
+{
+id:"area15",
+region:"ID",
+name:"AREA15",
+english:"hololive Indonesia AREA15",
+category:"世代",
+description:"hololive Indonesia第一代团体。",
+members:["阿优达·莉丝","穆娜·霍希诺娃","艾拉妮·伊欧菲"],
+color:"linear-gradient(135deg,#e7a7c1,#a8b6ed)"
+},
+
+{
+id:"holoro",
+region:"ID",
+name:"holoro",
+english:"hololive Indonesia 2nd Generation",
+category:"世代",
+description:"由hololive Indonesia二期生组成的团体。",
+members:["库蕾姬·奥莉","阿妮娅·梅尔菲莎","帕沃莉亚·蕾妮"],
+color:"linear-gradient(135deg,#a5c8e9,#b5a8e8)"
+},
+
+{
+id:"holoh3ro",
+region:"ID",
+name:"holoh3ro",
+english:"hololive Indonesia 3rd Generation",
+category:"世代",
+description:"由hololive Indonesia三期生组成的团体。",
+members:["贝斯缇娅·泽塔","卡艾拉·科瓦尔斯基娅","柯博·卡纳埃鲁"],
+color:"linear-gradient(135deg,#83c9dc,#a8b7ee)"
+},
+
+{
+id:"myth",
+region:"EN",
+name:"Myth",
+english:"hololive English -Myth-",
+category:"世代",
+description:"hololive English的首个世代团体。",
+members:["森美声","小鸟游琪亚拉","一伊那尔栖","华生·阿梅莉亚（配信活动结束）","噶呜·古拉（毕业）"],
+color:"linear-gradient(135deg,#a7b7ec,#e8a9bc)"
+},
+
+{
+id:"promise",
+region:"EN",
+name:"Promise",
+english:"hololive English -Promise-",
+category:"世代",
+description:"由hololive English成员组成的团体，承接Council与IRyS相关的团体活动。",
+members:["IRyS","欧若·克罗尼","哈珂丝·贝尔兹","塞蕾丝·法娜（毕业）","七诗无名（毕业）"],
+color:"linear-gradient(135deg,#9bc8ec,#c4a8e9)"
+},
+
+{
+id:"advent",
+region:"EN",
+name:"Advent",
+english:"hololive English -Advent-",
+category:"世代",
+description:"以冒险者为主题的hololive English团体。",
+members:["诗莉莉·诺维拉","古石碧珠","妮莉莎·莱文克罗夫特","芙哇哇·阿比斯嘉德","萌萌子·阿比斯嘉德"],
+color:"linear-gradient(135deg,#e7b0d0,#a5b5eb)"
+},
+
+{
+id:"justice",
+region:"EN",
+name:"Justice",
+english:"hololive English -Justice-",
+category:"世代",
+description:"以正义为主题的hololive English团体。",
+members:["伊丽莎白·玫瑰·血焰","吉吉·穆林","塞西莉亚·伊默格林","劳拉·潘特拉"],
+color:"linear-gradient(135deg,#e9a9a9,#a7b9ed)"
+},
+
+{
+id:"china",
+region:"CN",
+name:"hololive China",
+english:"hololive China",
+category:"地区团体",
+description:"hololive曾经在中国开展活动的团体，以下为历史成员。",
+members:["希薇娅","阿媂娅","夜霧","朵莉丝","罗莎琳","黑桃影"],
+color:"linear-gradient(135deg,#e8b6ca,#9fc5e9)"
+},
+
+{
+id:"playful-inspection",
+region:"JP",
+name:"玩乐巡查队",
+english:"Playful Inspection Team",
+category:"特别企划",
+description:"待补充团体介绍与成员信息。",
+members:[],
+color:"linear-gradient(135deg,#9cc9e9,#d1b2ec)"
+}
+
+];
+
+const grid = document.getElementById("groupGrid");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+let currentRegion = "ALL";
+
+function renderGroups() {
+  const keyword = search.value.trim().toLowerCase();
+
+  const filtered = groups.filter(g => {
+    const regionMatch =
+      currentRegion === "ALL" || g.region === currentRegion;
+
+    const searchText = [
+      g.name,
+      g.english,
+      g.description,
+      ...g.members
+    ].join(" ").toLowerCase();
+
+    return regionMatch && searchText.includes(keyword);
+  });
+
+  grid.innerHTML = filtered.map(g => `
+    <article class="group-card" onclick="openGroup('${g.id}')">
+      <div class="group-cover" style="background:${g.color}">
+        <div class="region">${g.region}</div>
+        <h2>${g.name}</h2>
+        <div class="english">${g.english}</div>
+      </div>
+      <div class="group-info">
+        <h3>${g.name}</h3>
+        <p>${g.description}</p>
+        <span class="group-count">${g.category} · ${g.members.length} 位成员</span>
+      </div>
+    </article>
+  `).join("");
+
+  empty.style.display = filtered.length ? "none" : "block";
+}
+
+document.querySelectorAll(".region-tabs button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".region-tabs button")
+      .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+    currentRegion = button.dataset.region;
+    renderGroups();
+  });
+});
+
+search.addEventListener("input", renderGroups);
+
+function openGroup(id) {
+  const g = groups.find(item => item.id === id);
+  if (!g) return;
+
+  document.getElementById("modalCover").style.background = g.color;
+  document.getElementById("modalRegion").textContent = g.region;
+  document.getElementById("modalName").textContent = g.name;
+  document.getElementById("modalEnglish").textContent = g.english;
+  document.getElementById("modalDescription").textContent = g.description;
+
+  document.getElementById("modalMembers").innerHTML =
+    g.members.length
+      ? g.members.map((name,index) => `
+          <div class="member-item">
+            ${index + 1}. ${name}
+            ${name.includes("毕业") || name.includes("配信活动结束")
+              ? "<small>历史成员</small>"
+              : ""}
+          </div>
+        `).join("")
+      : "<div class='member-item'>成员资料待补充</div>";
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("modal").addEventListener("click", e => {
+  if (e.target.id === "modal") closeModal();
+});
+
+renderGroups();
+</script>
+
+</body>
+</html>
