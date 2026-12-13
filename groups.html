@@ -394,6 +394,7 @@ const groups = [
 
 {
 id:"0th-gen",
+image: "images/groups/0th-gen.jpg",
 region:"JP",
 name:"0期生",
 english:"hololive 0th Generation",category:"世代团体",
@@ -1455,7 +1456,7 @@ function renderGroups() {
 
   grid.innerHTML = filtered.map(g => `
     <article class="group-card" onclick="openGroup('${g.id}')">
-      <div class="group-cover" style="background:${g.color}">
+      <div class="group-cover" style="${g.image ? `background-image: linear-gradient(rgba(20,40,70,0.30), rgba(20,40,70,0.45)), url('${g.image}'); background-size: cover; background-position: center;` : `background:${g.color};`}">
         <div class="region">${g.region}</div>
         <h2>${g.name}</h2>
         <div class="english">${g.english}</div>
